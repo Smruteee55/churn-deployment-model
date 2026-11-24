@@ -1,0 +1,22 @@
+{
+  "model": "logistic_regression",
+  "threshold": 0.465,
+  "min_precision_rule": 0.5,
+  "test_roc_auc": 0.842,
+  "test_pr_auc": 0.633,
+  "test_precision": 0.489,
+  "test_recall": 0.818,
+  "confusion_matrix": [
+    [
+      715,
+      320
+    ],
+    [
+      68,
+      306
+    ]
+  ],
+  "n_train": 5634,
+  "n_test": 1409,
+  "sklearn_version": "1.9.1"
+}
