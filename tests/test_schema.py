@@ -2,7 +2,7 @@ import pandas as pd
 import pytest
 from pandera.errors import SchemaError
 
-from schema import telco_schema
+from churn.schema import telco_schema
 
 
 def good_row(**overrides):

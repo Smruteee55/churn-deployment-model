@@ -6,16 +6,15 @@ import pandas as pd
 from pandera.errors import SchemaErrors
 from sqlalchemy import text
 
-from clean_data import clean
-from ingest import TABLE as RAW_TABLE, get_engine
-from schema import telco_schema
+from churn.clean import clean
+from churn.config import CLEAN_TABLE, RAW_TABLE, get_engine, setup_logging
+from churn.schema import telco_schema
 
-log = logging.getLogger("build_clean")
-CLEAN_TABLE = "clean_telco"
+log = logging.getLogger(__name__)
 
 
 def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    setup_logging()
     engine = get_engine()
 
     with engine.connect() as conn:

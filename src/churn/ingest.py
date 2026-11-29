@@ -1,22 +1,19 @@
 """Load the raw Telco CSV into Postgres. Safe to re-run."""
 
 import logging
-import os
 
 import pandas as pd
-from dotenv import load_dotenv
-from sqlalchemy import create_engine, text
-from sqlalchemy.engine import URL
+from sqlalchemy import text
 
-from clean_data import RAW_PATH, to_snake_case
+from churn.clean import to_snake_case
+from churn.config import RAW_CSV, RAW_TABLE, get_engine, setup_logging
 
-log = logging.getLogger("ingest")
-TABLE = "raw_telco"
+log = logging.getLogger(__name__)
 
 # Raw layer: values are stored as they arrived. total_charges stays TEXT
 # because the source has blank cells; cleaning happens in the next stage.
 CREATE_SQL = f"""
-CREATE TABLE IF NOT EXISTS {TABLE} (
+CREATE TABLE IF NOT EXISTS {RAW_TABLE} (
     customer_id        TEXT PRIMARY KEY,
     gender             TEXT,
     senior_citizen     INTEGER,
@@ -42,25 +39,12 @@ CREATE TABLE IF NOT EXISTS {TABLE} (
 """
 
 
-def get_engine():
-    load_dotenv()
-    url = URL.create(
-        "postgresql+psycopg",
-        username=os.environ["POSTGRES_USER"],
-        password=os.environ["POSTGRES_PASSWORD"],
-        host=os.getenv("POSTGRES_HOST", "localhost"),
-        port=int(os.getenv("POSTGRES_PORT", "5433")),
-        database=os.environ["POSTGRES_DB"],
-    )
-    return create_engine(url, connect_args={"connect_timeout": 10})
-
-
 def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    setup_logging()
 
-    df = pd.read_csv(RAW_PATH)
+    df = pd.read_csv(RAW_CSV)
     df.columns = [to_snake_case(c) for c in df.columns]
-    log.info("Read %d rows from %s", len(df), RAW_PATH)
+    log.info("Read %d rows from %s", len(df), RAW_CSV)
 
     if not df["customer_id"].is_unique:
         raise ValueError("customer_id is not unique in the source file")
@@ -69,13 +53,13 @@ def main() -> None:
     # One transaction: if anything fails, the table keeps its previous contents.
     with engine.begin() as conn:
         conn.execute(text(CREATE_SQL))
-        conn.execute(text(f"TRUNCATE TABLE {TABLE}"))
-        df.to_sql(TABLE, conn, if_exists="append", index=False, method="multi", chunksize=500)
-        loaded = conn.execute(text(f"SELECT COUNT(*) FROM {TABLE}")).scalar_one()
+        conn.execute(text(f"TRUNCATE TABLE {RAW_TABLE}"))
+        df.to_sql(RAW_TABLE, conn, if_exists="append", index=False, method="multi", chunksize=500)
+        loaded = conn.execute(text(f"SELECT COUNT(*) FROM {RAW_TABLE}")).scalar_one()
 
     if loaded != len(df):
         raise RuntimeError(f"Row count mismatch: read {len(df)}, loaded {loaded}")
-    log.info("Loaded %d rows into %s", loaded, TABLE)
+    log.info("Loaded %d rows into %s", loaded, RAW_TABLE)
 
 
 if __name__ == "__main__":
