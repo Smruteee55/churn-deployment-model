@@ -1,0 +1,47 @@
+feature,coefficient
+num__tenure,-1.3028183644080555
+cat__contract_Two year,-0.7535442304491456
+cat__contract_Month-to-month,0.6538378707396596
+num__total_charges,0.6309858791090064
+cat__internet_service_Fiber optic,0.5464088987377025
+cat__internet_service_DSL,-0.4885617565738302
+num__monthly_charges,-0.43122711439555855
+cat__payment_method_Electronic check,0.26782638368047684
+cat__paperless_billing_No,-0.24743146176810307
+cat__multiple_lines_No,-0.22317751248282958
+cat__streaming_tv_Yes,0.21485185638618234
+cat__online_security_No internet service,-0.20958510395936517
+cat__streaming_tv_No internet service,-0.20958510395936517
+cat__device_protection_No internet service,-0.20958510395936517
+cat__online_backup_No internet service,-0.20958510395936517
+cat__tech_support_No internet service,-0.20958510395936517
+cat__streaming_movies_No internet service,-0.20958510395936517
+cat__internet_service_No,-0.20958510395936517
+cat__tech_support_No,0.1985889230422361
+cat__senior_citizen_0,-0.1839027406232438
+cat__streaming_movies_Yes,0.16899620120468908
+cat__online_security_No,0.15926832075138442
+cat__streaming_tv_No,-0.15700471422231604
+cat__dependents_Yes,-0.15531793629165916
+cat__payment_method_Bank transfer (automatic),-0.15504957983938095
+cat__payment_method_Mailed check,-0.14177591683198787
+cat__tech_support_Yes,-0.14074178087836295
+cat__payment_method_Credit card (automatic),-0.12273884880460229
+cat__phone_service_Yes,-0.11536449079205356
+cat__streaming_movies_No,-0.11114905904083319
+cat__gender_Male,-0.10907993226699987
+cat__multiple_lines_Yes,0.10781302169076871
+cat__partner_Yes,-0.10440509039982629
+cat__online_security_Yes,-0.10142117858751759
+cat__paperless_billing_Yes,0.09569349997260165
+cat__online_backup_No,0.0826301246720022
+cat__contract_One year,-0.05203160208601652
+cat__partner_No,-0.04733287139567253
+cat__gender_Female,-0.042658029528499265
+cat__multiple_lines_No phone service,-0.03637347100344319
+cat__phone_service_No,-0.03637347100344319
+cat__senior_citizen_1,0.03216477882774819
+cat__device_protection_Yes,0.03106460111148599
+cat__device_protection_No,0.026782541052378386
+cat__online_backup_Yes,-0.024782982508132687
+cat__dependents_No,0.00357997449615764

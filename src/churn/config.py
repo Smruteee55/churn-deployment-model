@@ -13,7 +13,8 @@ load_dotenv(ROOT / ".env")
 
 RAW_CSV = ROOT / "data" / "raw" / "telco_churn.csv"
 MODEL_PATH = ROOT / "model" / "churn_pipeline.joblib"
-METRICS_PATH = ROOT / "outputs" / "final_metrics.json"
+METADATA_PATH = ROOT / "model" / "model_metadata.json"
+TOP_FEATURES_PATH = ROOT / "outputs" / "top_features.csv"
 COMPARISON_PATH = ROOT / "outputs" / "model_comparison.csv"
 
 RAW_TABLE = "raw_telco"
