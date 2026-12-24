@@ -8,3 +8,7 @@ data/raw/
 .env
 data/raw/
 data/processed/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
