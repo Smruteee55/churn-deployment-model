@@ -3,7 +3,7 @@
 import hashlib
 import json
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import joblib
 import numpy as np
@@ -21,7 +21,13 @@ from sklearn.metrics import (
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.pipeline import Pipeline
 
-from churn.config import METADATA_PATH, MODEL_PATH, SEED, TOP_FEATURES_PATH, setup_logging
+from churn.config import (
+    METADATA_PATH,
+    MODEL_PATH,
+    SEED,
+    TOP_FEATURES_PATH,
+    setup_logging,
+)
 from churn.data import load_clean, split
 from churn.features import build_preprocessor
 
@@ -68,12 +74,12 @@ def main() -> None:
 
     metadata = {
         "model": "logistic_regression (class_weight=balanced)",
-        "trained_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "trained_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "sklearn_version": sklearn.__version__,
         "data_fingerprint": data_fingerprint(df),
-        "n_rows": int(len(df)),
-        "n_train": int(len(X_train)),
-        "n_test": int(len(X_test)),
+        "n_rows": len(df),
+        "n_train": len(X_train),
+        "n_test": len(X_test),
         "features": list(X_train.columns),
         "threshold": round(threshold, 3),
         "min_precision_rule": MIN_PRECISION,
