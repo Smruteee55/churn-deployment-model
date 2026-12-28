@@ -1,0 +1,11 @@
+.git
+.venv
+.env
+data
+tests
+outputs
+examples
+docker-compose.yml
+.pytest_cache
+**/__pycache__
+**/*.egg-info
