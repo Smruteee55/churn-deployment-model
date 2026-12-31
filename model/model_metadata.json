@@ -1,0 +1,48 @@
+{
+  "model": "logistic_regression (class_weight=balanced)",
+  "trained_at": "2026-11-29T14:26:48+00:00",
+  "sklearn_version": "1.9.1",
+  "data_fingerprint": "54471237a37fc7ad",
+  "n_rows": 7043,
+  "n_train": 5634,
+  "n_test": 1409,
+  "features": [
+    "gender",
+    "senior_citizen",
+    "partner",
+    "dependents",
+    "tenure",
+    "phone_service",
+    "multiple_lines",
+    "internet_service",
+    "online_security",
+    "online_backup",
+    "device_protection",
+    "tech_support",
+    "streaming_tv",
+    "streaming_movies",
+    "contract",
+    "paperless_billing",
+    "payment_method",
+    "monthly_charges",
+    "total_charges"
+  ],
+  "threshold": 0.464,
+  "min_precision_rule": 0.5,
+  "test_metrics": {
+    "roc_auc": 0.843,
+    "pr_auc": 0.659,
+    "precision": 0.491,
+    "recall": 0.821
+  },
+  "confusion_matrix": [
+    [
+      717,
+      318
+    ],
+    [
+      67,
+      307
+    ]
+  ]
+}

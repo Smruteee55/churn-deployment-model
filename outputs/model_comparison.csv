@@ -1,0 +1,5 @@
+model,roc_auc,roc_auc_std,pr_auc,pr_auc_std,precision,precision_std,recall,recall_std
+dummy_baseline,0.5,0.0,0.265,0.0,0.0,0.0,0.0,0.0
+logistic_regression,0.845,0.017,0.651,0.043,0.516,0.016,0.804,0.013
+random_forest,0.843,0.018,0.651,0.047,0.565,0.018,0.719,0.027
+hist_gradient_boosting,0.83,0.017,0.633,0.04,0.628,0.032,0.514,0.029
